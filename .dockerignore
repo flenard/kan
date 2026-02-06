@@ -1,18 +1,44 @@
+# Environment & secrets
 .env
+.env.*
+!.env.example
 
-docker-compose.override.yml
-
+# Docker files (not needed inside build)
+docker-compose*.yml
 Dockerfile
-./**/*/Dockerfile
+**/Dockerfile
 
 .dockerignore
 
+# Dependencies (installed fresh inside Docker)
 node_modules
-./**/*/node_modules
+**/node_modules
 
-pnpm-debug.log
-./**/*/pnpm-debug.log
+# Git (version passed via APP_VERSION build arg)
+.git
+.gitignore
 
-README.md
+# Build artifacts & caches
 .next
-# .git
+**/.next
+.turbo
+**/.turbo
+**/dist
+**/.cache
+
+# IDE & editor
+.vscode
+.idea
+*.swp
+*.swo
+
+# CI/CD & docs (not needed for build)
+.github
+cloud
+*.md
+LICENSE
+CHANGELOG.md
+
+# Debug logs
+pnpm-debug.log
+**/pnpm-debug.log
